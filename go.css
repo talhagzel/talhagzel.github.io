@@ -5,8 +5,11 @@ main{width:100%;max-width:380px;padding:72px 24px 32px}
 img{width:96px;height:96px;border-radius:22px}
 h1{font-size:28px;line-height:1.2;margin:16px 0 8px}
 p{margin:0 0 24px;color:#cfc8e6}
-.b{display:block;padding:17px 20px;border-radius:16px;background:#f2c76b;color:#17110a;font-weight:700;font-size:18px;text-decoration:none}
-.steps{margin-top:24px;padding:20px;border:2px solid #f2c76b;border-radius:16px;text-align:left;font-size:19px}
+.b,.o{display:block;margin-bottom:12px;padding:17px 20px;border-radius:16px;border:2px solid #f2c76b;font-weight:700;font-size:18px;text-decoration:none}
+.b{background:#f2c76b;color:#17110a}
+.o{color:#f2c76b}
+.s{display:inline-block;padding:10px;color:#cfc8e6}
+.steps{margin:4px 0 16px;padding:20px;border:2px solid #f2c76b;border-radius:16px;text-align:left;font-size:19px}
 .steps b{color:#f2c76b}
 .steps ol{margin:10px 0 0;padding-left:26px}
 .steps li{margin-bottom:8px}
