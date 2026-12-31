@@ -8,6 +8,16 @@ const input = document.getElementById('input');
 const sid = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
 let busy = false;
 
+// App Store bağlantıları, kişinin geldiği hesabın sayfasına gider (ör. /tt-tr): TikTok ve Instagram'ın
+// iç tarayıcısı App Store'u doğrudan açamıyor; o sayfa doğru adımı gösterir ve kampanya kodunu taşır.
+const PAGES = ['tt-tr', 'tt-zodiac', 'ig-tr', 'yt-tr', 'fb-tr'];
+const from = new URLSearchParams(location.search).get('k');
+const page = PAGES.includes(from) ? from
+  : /TikTok|musical_ly|trill|Bytedance/i.test(navigator.userAgent) ? 'tt-tr'
+  : /Instagram/i.test(navigator.userAgent) ? 'ig-tr' : '';
+const appLink = (url) => (page && location.hostname === 'ephemerai.me' && /^https:\/\/apps\.apple\.com\/[^?]*\/id6831186174/.test(url) ? `/${page}` : url);
+document.querySelectorAll('a[href*="apps.apple.com"]').forEach((a) => { a.href = appLink(a.href); });
+
 function add(cls, content) {
   const el = document.createElement('div');
   el.className = cls;
@@ -26,7 +36,7 @@ function draw(m) {
     if (b.url) {
       const a = document.createElement('a');
       a.className = 'btn';
-      a.href = b.url;
+      a.href = appLink(b.url);
       a.textContent = b.title;
       el.append(a);
     } else {
